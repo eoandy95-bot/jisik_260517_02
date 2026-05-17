@@ -1,0 +1,778 @@
+/* ===================================================
+   운명의 선 추첨기 - 스타일시트
+   교실 이벤트용 파티 타이머 추첨 앱
+   =================================================== */
+
+/* ----- 구글 폰트 로드 (Noto Sans KR) ----- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap');
+
+/* ===== CSS 변수 (디자인 토큰) ===== */
+:root {
+  /* 배경 그라데이션 색상 */
+  --bg-start: #0f0c29;
+  --bg-mid: #302b63;
+  --bg-end: #24243e;
+
+  /* 카드 배경 (반투명 유리 효과) */
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  /* 텍스트 색상 */
+  --text-primary: #f0e6ff;
+  --text-secondary: #b8a9d4;
+  --text-accent: #ffd700;
+
+  /* 선(와이어) 색상 */
+  --wire-red: #ff4757;
+  --wire-blue: #3742fa;
+  --wire-yellow: #ffc312;
+  --wire-green: #2ed573;
+
+  /* 버튼 색상 */
+  --btn-primary-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --btn-secondary-bg: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+  --btn-danger-bg: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+
+  /* 크기 */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --spacing: 20px;
+
+  /* 폰트 */
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== 전역 리셋 ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== 바디 ===== */
+body {
+  font-family: var(--font-main);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 배경 장식 (움직이는 원) */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: #764ba2;
+  top: -100px;
+  right: -100px;
+  animation: floatBubble 20s ease-in-out infinite;
+}
+
+body::after {
+  width: 350px;
+  height: 350px;
+  background: #667eea;
+  bottom: -80px;
+  left: -80px;
+  animation: floatBubble 25s ease-in-out infinite reverse;
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.9); }
+  75% { transform: translate(15px, 30px) scale(1.05); }
+}
+
+/* ===== 헤더 (상단 제목) ===== */
+#app-header {
+  text-align: center;
+  padding: 40px 20px 10px;
+  position: relative;
+  z-index: 1;
+}
+
+#app-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #ff6b6b, #c56cf0, #7bed9f, #ffd700);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerTitle 4s linear infinite;
+  letter-spacing: -0.5px;
+}
+
+@keyframes shimmerTitle {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+#app-subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+  color: var(--text-secondary);
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+/* ===== 메인 컨테이너 ===== */
+#app-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 60px;
+}
+
+/* ===== 카드 (공통 섹션 스타일) ===== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: var(--spacing) 24px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+  color: var(--text-accent);
+}
+
+/* ===== 입력 영역 ===== */
+#input-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.input-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-field label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.input-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-family: var(--font-main);
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-field input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 400;
+}
+
+.input-field input:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+}
+
+/* 경고 메시지 */
+.warning {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 8px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  animation: shakeWarning 0.4s ease;
+}
+
+@keyframes shakeWarning {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ===== 버튼 공통 ===== */
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+}
+
+.btn-danger {
+  background: var(--btn-danger-bg);
+}
+
+#button-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#button-group .btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ===== 추첨 장치 영역 ===== */
+#device-section {
+  text-align: center;
+}
+
+#device-instruction {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ----- 선(와이어) 컨테이너 ----- */
+#wires-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* 개별 선 버튼 */
+.wire {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 0.2s ease, border-color 0.3s ease, background 0.3s ease;
+  animation: wireWiggle 2.5s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 선마다 약간 다른 타이밍으로 흔들리게 */
+.wire:nth-child(1) { animation-delay: 0s; }
+.wire:nth-child(2) { animation-delay: 0.3s; }
+.wire:nth-child(3) { animation-delay: 0.6s; }
+.wire:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes wireWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-3px) rotate(-0.5deg); }
+  40% { transform: translateX(4px) rotate(0.5deg); }
+  60% { transform: translateX(-2px) rotate(-0.3deg); }
+  80% { transform: translateX(3px) rotate(0.3deg); }
+}
+
+.wire:hover {
+  transform: scale(1.03) !important;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 선의 색상 줄 */
+.wire-line {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  transition: box-shadow 0.3s ease;
+}
+
+.wire-red .wire-line {
+  background: var(--wire-red);
+  box-shadow: 0 0 8px var(--wire-red);
+}
+
+.wire-blue .wire-line {
+  background: var(--wire-blue);
+  box-shadow: 0 0 8px var(--wire-blue);
+}
+
+.wire-yellow .wire-line {
+  background: var(--wire-yellow);
+  box-shadow: 0 0 8px var(--wire-yellow);
+}
+
+.wire-green .wire-line {
+  background: var(--wire-green);
+  box-shadow: 0 0 8px var(--wire-green);
+}
+
+.wire:hover .wire-line {
+  height: 10px;
+}
+
+.wire-red:hover { border-color: var(--wire-red); }
+.wire-blue:hover { border-color: var(--wire-blue); }
+.wire-yellow:hover { border-color: var(--wire-yellow); }
+.wire-green:hover { border-color: var(--wire-green); }
+
+/* 선 라벨 */
+.wire-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.wire-red .wire-label { color: var(--wire-red); }
+.wire-blue .wire-label { color: var(--wire-blue); }
+.wire-yellow .wire-label { color: var(--wire-yellow); }
+.wire-green .wire-label { color: var(--wire-green); }
+
+/* ----- 선 선택 후 애니메이션 ----- */
+.wire.selected {
+  animation: wireGlow 0.6s ease forwards;
+  pointer-events: none;
+}
+
+.wire.not-selected {
+  animation: wireFadeOut 0.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes wireGlow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); box-shadow: 0 0 30px rgba(255, 255, 255, 0.5); }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes wireFadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+/* ===== 카운트다운 표시 ===== */
+#countdown-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+#countdown-number {
+  font-size: clamp(5rem, 20vw, 10rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd700, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: countdownPulse 1s ease-in-out infinite;
+  text-shadow: none;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+}
+
+@keyframes countdownPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== 화면 흔들림 (카운트다운 중) ===== */
+.screen-shake {
+  animation: screenShake 0.15s ease-in-out;
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 3px); }
+  50% { transform: translate(5px, -3px); }
+  75% { transform: translate(-3px, 5px); }
+}
+
+/* ===== 플래시 오버레이 (결과 공개 전 빛 터짐) ===== */
+#flash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+#flash-overlay.flash-dark {
+  background: rgba(0, 0, 0, 0.9);
+  animation: flashDark 0.6s ease forwards;
+}
+
+@keyframes flashDark {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+#flash-overlay.flash-light {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, rgba(255, 255, 255, 0.8) 40%, transparent 70%);
+  animation: flashLight 0.8s ease forwards;
+}
+
+@keyframes flashLight {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+/* ===== 결과 영역 ===== */
+#result-section {
+  text-align: center;
+}
+
+#result-section .section-title {
+  font-size: 1.4rem;
+  animation: resultTitleGlow 2s ease-in-out infinite;
+}
+
+@keyframes resultTitleGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+  50% { text-shadow: 0 0 25px rgba(255, 215, 0, 0.7); }
+}
+
+#result-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 24px;
+  min-height: 80px;
+}
+
+/* 결과 카드 */
+.result-card {
+  width: 110px;
+  height: 140px;
+  background: linear-gradient(145deg, rgba(255, 215, 0, 0.15), rgba(199, 128, 255, 0.15));
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  animation: cardAppear 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: translateY(60px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 카드 뒤의 빛나는 효과 */
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255, 215, 0, 0.1),
+    transparent,
+    rgba(199, 128, 255, 0.1),
+    transparent
+  );
+  animation: rotateGlow 4s linear infinite;
+}
+
+@keyframes rotateGlow {
+  to { transform: rotate(360deg); }
+}
+
+.result-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.result-card .card-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-accent);
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.result-card .card-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 카드 등장 애니메이션 (아래에서 위로 + 바운스) */
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.05);
+  }
+  80% {
+    transform: translateY(5px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== 기록 영역 ===== */
+#history-section {
+  text-align: center;
+}
+
+#history-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 스크롤바 스타일링 */
+#history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#history-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+#history-empty {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 20px;
+  opacity: 0.6;
+}
+
+/* 기록 아이템 */
+.history-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  text-align: left;
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.history-item .history-time {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.history-item .history-numbers {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+.history-item .history-info {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== 숨김 클래스 ===== */
+.hidden {
+  display: none !important;
+}
+
+/* ===== 컨페티(반짝이) ===== */
+#confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg) scale(0.3);
+  }
+}
+
+/* ===== 반응형 디자인 ===== */
+@media (max-width: 480px) {
+  #app-main {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  #input-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #button-group {
+    flex-direction: column;
+  }
+
+  #button-group .btn {
+    width: 100%;
+  }
+
+  .result-card {
+    width: 90px;
+    height: 115px;
+  }
+
+  .result-card .card-number {
+    font-size: 1.8rem;
+  }
+
+  .wire {
+    padding: 12px 16px;
+  }
+}
+
+/* ===== 접근성: 모션 줄이기 ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

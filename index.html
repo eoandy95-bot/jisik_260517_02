@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="운명의 선 추첨기 - 학급 학생 추첨용 파티 타이머 웹앱">
+  <title>운명의 선 추첨기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== 1. 상단 제목 영역 ===== -->
+  <header id="app-header">
+    <h1 id="app-title">🎉 운명의 선 추첨기</h1>
+    <p id="app-subtitle">선을 하나 고르면 오늘의 주인공이 공개됩니다.</p>
+  </header>
+
+  <main id="app-main">
+    <!-- ===== 2. 입력 영역 ===== -->
+    <section id="input-section" class="card">
+      <h2 class="section-title">📋 추첨 설정</h2>
+      <div id="input-group">
+        <div class="input-field">
+          <label for="total-students">학생 총수</label>
+          <input type="number" id="total-students" min="1" max="100" placeholder="예: 25">
+        </div>
+        <div class="input-field">
+          <label for="pick-count">추첨할 명수</label>
+          <input type="number" id="pick-count" min="1" max="100" placeholder="예: 3">
+        </div>
+      </div>
+      <!-- 경고 메시지 표시 영역 -->
+      <p id="warning-message" class="warning hidden"></p>
+      <div id="button-group">
+        <button id="btn-start" class="btn btn-primary">🎲 추첨 시작</button>
+        <button id="btn-reset-all" class="btn btn-secondary">🔄 전체 초기화</button>
+      </div>
+    </section>
+
+    <!-- ===== 3. 추첨 장치 영역 (기본 숨김) ===== -->
+    <section id="device-section" class="card hidden">
+      <h2 class="section-title">🎰 추첨 장치</h2>
+      <p id="device-instruction">운명의 선을 하나 골라주세요!</p>
+      <!-- 4개의 색상 선 -->
+      <div id="wires-container">
+        <button class="wire wire-red" data-color="red">
+          <span class="wire-line"></span>
+          <span class="wire-label">빨강</span>
+        </button>
+        <button class="wire wire-blue" data-color="blue">
+          <span class="wire-line"></span>
+          <span class="wire-label">파랑</span>
+        </button>
+        <button class="wire wire-yellow" data-color="yellow">
+          <span class="wire-line"></span>
+          <span class="wire-label">노랑</span>
+        </button>
+        <button class="wire wire-green" data-color="green">
+          <span class="wire-line"></span>
+          <span class="wire-label">초록</span>
+        </button>
+      </div>
+      <!-- 카운트다운 표시 영역 -->
+      <div id="countdown-display" class="hidden">
+        <span id="countdown-number">5</span>
+      </div>
+    </section>
+
+    <!-- ===== 4. 결과 영역 (기본 숨김) ===== -->
+    <section id="result-section" class="card hidden">
+      <h2 class="section-title">🌟 오늘의 주인공 공개!</h2>
+      <div id="result-cards"></div>
+      <button id="btn-retry" class="btn btn-primary">🔁 다시 추첨하기</button>
+    </section>
+
+    <!-- ===== 5. 기록 영역 ===== -->
+    <section id="history-section" class="card">
+      <h2 class="section-title">📜 추첨 기록</h2>
+      <div id="history-list">
+        <p id="history-empty">아직 추첨 기록이 없습니다.</p>
+      </div>
+      <button id="btn-clear-history" class="btn btn-danger">🗑️ 기록 삭제</button>
+    </section>
+  </main>
+
+  <!-- ===== 화면 효과용 오버레이 (빛 터짐 등) ===== -->
+  <div id="flash-overlay" class="hidden"></div>
+
+  <!-- 파티클(반짝이) 컨테이너 -->
+  <div id="confetti-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
